@@ -208,14 +208,19 @@ class UserListView extends StatelessWidget {
                           size: 14,
                           color: Colors.grey[600],
                         ),
-                        const SizedBox(width: 4),
+                        SizedBox(
+                          width: AppSize.width(
+                            context: context,
+                            frictionalWidth: 0.004,
+                          ),
+                        ),
                         Text(
                           user.userName,
                           style: TextStyle(color: Colors.grey[600]),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                     SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.002)),
                     Row(
                       children: [
                         Icon(
@@ -223,7 +228,7 @@ class UserListView extends StatelessWidget {
                           size: 14,
                           color: Colors.grey[600],
                         ),
-                        const SizedBox(width: 4),
+                         SizedBox(width:  AppSize.height(context: context, frictionalHeight: 0.004),),
                         Expanded(
                           child: Text(
                             user.email,
@@ -250,7 +255,7 @@ class UserListView extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
-        childAspectRatio: 2.5,
+        childAspectRatio: 2.0,
       ),
       itemCount: controller.filteredUsers.length,
       itemBuilder: (context, index) {
@@ -265,8 +270,8 @@ class UserListView extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  width: 60,
-                  height: 60,
+                  width: AppSize.width(context: context, frictionalWidth: 0.06),
+                  height: AppSize.height(context: context, frictionalHeight: 0.06),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -291,7 +296,9 @@ class UserListView extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                // const SizedBox(width: 16),
+                 SizedBox(width:  AppSize.width(context: context, frictionalWidth: 0.016),),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,7 +313,8 @@ class UserListView extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 4),
+                      // const SizedBox(height: 4),
+                        SizedBox(height:  AppSize.height(context: context, frictionalHeight: 0.004),),
                       Row(
                         children: [
                           Icon(
@@ -314,14 +322,16 @@ class UserListView extends StatelessWidget {
                             size: 14,
                             color: Colors.grey[600],
                           ),
-                          const SizedBox(width: 4),
+                          // const SizedBox(width: 4),
+                          SizedBox(width:  AppSize.width(context: context, frictionalWidth: 0.004),),
                           Text(
                             user.userName,
                             style: TextStyle(color: Colors.grey[600]),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 2),
+                      // const SizedBox(height: 2),
+                      SizedBox(height:  AppSize.height(context: context, frictionalHeight: 0.002),),
                       Row(
                         children: [
                           Icon(
@@ -329,7 +339,8 @@ class UserListView extends StatelessWidget {
                             size: 14,
                             color: Colors.grey[600],
                           ),
-                          const SizedBox(width: 4),
+                          // const SizedBox(width: 4),
+                          SizedBox(width:  AppSize.width(context: context, frictionalWidth: 0.004),),
                           Expanded(
                             child: Text(
                               user.email,
@@ -361,7 +372,8 @@ class UserListView extends StatelessWidget {
             ),
             strokeWidth: 3,
           ),
-          const SizedBox(height: 16),
+          // const SizedBox(height: 16),
+          SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.016)),
           Text(
             'Please wait...',
             style: TextStyle(
@@ -386,7 +398,8 @@ class UserListView extends StatelessWidget {
               size: isTablet ? 80 : 60,
               color: Colors.red[300],
             ),
-            const SizedBox(height: 20),
+            // const SizedBox(height: 20),
+            SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.02)),
             Text(
               'Oops! Something went wrong',
               style: TextStyle(
@@ -396,7 +409,8 @@ class UserListView extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 12),
+            // const SizedBox(height: 12),
+            SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.012)),
             Text(
               controller.errorMessage.value,
               style: TextStyle(
@@ -405,7 +419,8 @@ class UserListView extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 20),
+            // const SizedBox(height: 20),
+            SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.02)),
             ElevatedButton.icon(
               onPressed: controller.getUsers,
               icon: const Icon(Icons.refresh),
@@ -435,7 +450,8 @@ class UserListView extends StatelessWidget {
               size: isTablet ? 80 : 60,
               color: Colors.grey[400],
             ),
-            const SizedBox(height: 20),
+            // const SizedBox(height: 20),
+            SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.02)),
             Text(
               'No Users Found',
               style: TextStyle(
@@ -444,7 +460,8 @@ class UserListView extends StatelessWidget {
                 color: Colors.grey[700],
               ),
             ),
-            const SizedBox(height: 12),
+            // const SizedBox(height: 12),
+            SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.012)),
             Text(
               controller.searchQuery.isEmpty
                   ? 'No users available at the moment'
@@ -456,7 +473,8 @@ class UserListView extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             if (controller.searchQuery.isNotEmpty) ...[
-              const SizedBox(height: 20),
+              // const SizedBox(height: 20),
+              SizedBox(height: AppSize.height(context: context, frictionalHeight: 0.02)),
               OutlinedButton.icon(
                 onPressed: () {
                   controller.searchQuery.value = '';

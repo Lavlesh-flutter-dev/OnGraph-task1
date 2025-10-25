@@ -5,7 +5,7 @@ import '../models/user_model.dart';
 
 class UserListController extends GetxController {
   final UserService _userService = UserService();
-final TextEditingController searchController = TextEditingController();
+  final TextEditingController searchController = TextEditingController();
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
   RxString searchQuery = ''.obs;
@@ -19,7 +19,6 @@ final TextEditingController searchController = TextEditingController();
     getUsers();
   }
 
-
   void searchUsers(String query) {
     searchQuery.value = query;
     if (query.isEmpty) {
@@ -28,7 +27,8 @@ final TextEditingController searchController = TextEditingController();
       filteredUsers.assignAll(
         users
             .where(
-              (user) => user.name.toLowerCase().contains(query.toLowerCase()),
+              (user) =>
+                  user.name.toLowerCase().contains(query.toLowerCase()) 
             )
             .toList(),
       );
@@ -48,5 +48,4 @@ final TextEditingController searchController = TextEditingController();
       isLoading(false);
     }
   }
-
 }
